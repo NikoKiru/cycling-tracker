@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cycling Stats Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚴 Cycling Stats Tracker</h1>
+            <p class="tagline">Track your journey, one pedal at a time</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <h2>Log New Ride</h2>
+            <form id="ride-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="distance">Distance (km)</label>
+                        <input type="number" id="distance" step="0.01" min="0" placeholder="15.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <div class="time-inputs">
+                            <div class="time-input-group">
+                                <input type="number" id="hours" min="0" max="99" placeholder="0">
+                                <span class="time-label">h</span>
+                            </div>
+                            <div class="time-input-group">
+                                <input type="number" id="minutes" min="0" max="59" placeholder="0">
+                                <span class="time-label">m</span>
+                            </div>
+                            <div class="time-input-group">
+                                <input type="number" id="seconds" min="0" max="59" placeholder="0">
+                                <span class="time-label">s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Add Ride</button>
+            </form>
+        </section>
+
+        <!-- Stats Overview -->
+        <section class="stats-overview">
+            <h2>Overview Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="total-rides">0</div>
+                    <div class="stat-label">Total Rides</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛣️</div>
+                    <div class="stat-value" id="total-distance">0</div>
+                    <div class="stat-label">Total Distance (km)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-value" id="total-time">0h 0m</div>
+                    <div class="stat-label">Total Time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-value" id="avg-speed">0</div>
+                    <div class="stat-label">Avg Speed (km/h)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" id="avg-distance">0</div>
+                    <div class="stat-label">Avg Distance (km)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-value" id="longest-ride">0</div>
+                    <div class="stat-label">Longest Ride (km)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🚀</div>
+                    <div class="stat-value" id="fastest-speed">0</div>
+                    <div class="stat-label">Fastest Avg Speed (km/h)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-value" id="rides-this-month">0</div>
+                    <div class="stat-label">Rides This Month</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Time Period Stats -->
+        <section class="period-stats">
+            <h2>Performance by Period</h2>
+            <div class="stats-grid">
+                <div class="stat-card period-card">
+                    <h3>This Week</h3>
+                    <div class="period-stat">
+                        <span class="period-label">Rides:</span>
+                        <span class="period-value" id="week-rides">0</span>
+                    </div>
+                    <div class="period-stat">
+                        <span class="period-label">Distance:</span>
+                        <span class="period-value" id="week-distance">0 km</span>
+                    </div>
+                    <div class="period-stat">
+                        <span class="period-label">Avg Speed:</span>
+                        <span class="period-value" id="week-speed">0 km/h</span>
+                    </div>
+                </div>
+                <div class="stat-card period-card">
+                    <h3>This Month</h3>
+                    <div class="period-stat">
+                        <span class="period-label">Rides:</span>
+                        <span class="period-value" id="month-rides">0</span>
+                    </div>
+                    <div class="period-stat">
+                        <span class="period-label">Distance:</span>
+                        <span class="period-value" id="month-distance">0 km</span>
+                    </div>
+                    <div class="period-stat">
+                        <span class="period-label">Avg Speed:</span>
+                        <span class="period-value" id="month-speed">0 km/h</span>
+                    </div>
+                </div>
+                <div class="stat-card period-card">
+                    <h3>This Year</h3>
+                    <div class="period-stat">
+                        <span class="period-label">Rides:</span>
+                        <span class="period-value" id="year-rides">0</span>
+                    </div>
+                    <div class="period-stat">
+                        <span class="period-label">Distance:</span>
+                        <span class="period-value" id="year-distance">0 km</span>
+                    </div>
+                    <div class="period-stat">
+                        <span class="period-label">Avg Speed:</span>
+                        <span class="period-value" id="year-speed">0 km/h</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="charts-section">
+            <div class="chart-container">
+                <h2>Distance Over Time</h2>
+                <canvas id="distance-chart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h2>Average Speed Trend</h2>
+                <canvas id="speed-chart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h2>Monthly Summary</h2>
+                <canvas id="monthly-chart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h2>Ride Duration Distribution</h2>
+                <canvas id="duration-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- Personal Records -->
+        <section class="records-section">
+            <h2>🏆 Personal Records</h2>
+            <div class="records-grid">
+                <div class="record-card">
+                    <div class="record-title">Longest Ride</div>
+                    <div class="record-value" id="record-longest-distance">-</div>
+                    <div class="record-date" id="record-longest-date">-</div>
+                </div>
+                <div class="record-card">
+                    <div class="record-title">Fastest Average Speed</div>
+                    <div class="record-value" id="record-fastest-speed">-</div>
+                    <div class="record-date" id="record-fastest-date">-</div>
+                </div>
+                <div class="record-card">
+                    <div class="record-title">Longest Duration</div>
+                    <div class="record-value" id="record-longest-time">-</div>
+                    <div class="record-date" id="record-longest-time-date">-</div>
+                </div>
+                <div class="record-card">
+                    <div class="record-title">Most Rides in a Week</div>
+                    <div class="record-value" id="record-most-rides-week">-</div>
+                    <div class="record-date" id="record-most-rides-week-date">-</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ride History -->
+        <section class="history-section">
+            <h2>Ride History</h2>
+            <div class="table-controls">
+                <input type="text" id="search" placeholder="Search rides..." class="search-input">
+                <button class="btn-secondary" id="export-btn">Export Data</button>
+                <button class="btn-danger" id="clear-all-btn">Clear All Data</button>
+            </div>
+            <div class="table-container">
+                <table id="rides-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Distance (km)</th>
+                            <th>Duration</th>
+                            <th>Avg Speed (km/h)</th>
+                            <th>Pace (min/km)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rides-tbody">
+                        <tr class="empty-state">
+                            <td colspan="6">No rides logged yet. Start by adding your first ride above!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
